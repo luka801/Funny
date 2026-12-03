@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totally Normal Video</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=VT323&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --teal: #12b5a6;
+            --teal-dark: #0c8a7e;
+            --paper: #f4efe1;
+            --ink: #1b1530;
+            --pink: #ff3d8b;
+            --sun: #ffd23f;
+            --blue: #3a2bd6;
+            color-scheme: light;
+        }
+
+        * { box-sizing: border-box; margin: 0; }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 56px 16px;
+            font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                conic-gradient(var(--teal) 25%, var(--teal-dark) 0 50%, var(--teal) 0 75%, var(--teal-dark) 0) 0 0 / 48px 48px;
+            overflow-x: hidden;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .win {
+            position: relative;
+            width: min(640px, 100%);
+            background: var(--paper);
+            border: 3px solid var(--ink);
+            border-radius: 10px;
+            box-shadow: 10px 10px 0 var(--ink);
+            transform: rotate(-1deg);
+        }
+
+        .bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 6px 10px;
+            background: var(--blue);
+            color: #fff;
+            font-family: "VT323", "Courier New", monospace;
+            font-size: 1.35rem;
+            border-radius: 6px 6px 0 0;
+            border-bottom: 3px solid var(--ink);
+        }
+
+        .bar span:last-child {
+            display: grid;
+            place-items: center;
+            width: 24px;
+            height: 24px;
+            background: var(--pink);
+            border: 2px solid var(--ink);
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .body { padding: 22px 22px 26px; }
+
+        h1 {
+            font-family: "Bowlby One", Impact, "Arial Black", sans-serif;
+            font-weight: 400;
+            font-size: clamp(1.7rem, 6vw, 2.5rem);
+            line-height: 1.05;
+            margin-bottom: 8px;
+        }
+
+        .sub { font-weight: 500; margin-bottom: 18px; }
+
+        .video {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #000;
+            border: 3px solid var(--ink);
+            box-shadow: 6px 6px 0 var(--pink);
+            margin-bottom: 26px;
+        }
+
+        .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+        .load {
+            font-family: "VT323", "Courier New", monospace;
+            font-size: 1.3rem;
+            margin-bottom: 6px;
+        }
+
+        .track {
+            height: 26px;
+            border: 3px solid var(--ink);
+            background: #fff;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            width: 99%;
+            background: repeating-linear-gradient(90deg, var(--blue) 0 14px, #fff 14px 18px);
+            animation: crawl 5s ease-out;
+        }
+
+        .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; min-height: 56px; }
+
+        button {
+            touch-action: manipulation;
+            font: 700 1rem "DM Sans", system-ui, sans-serif;
+            padding: 12px 20px;
+            color: var(--ink);
+            background: var(--sun);
+            border: 3px solid var(--ink);
+            border-radius: 8px;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+        }
+
+        button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+        button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+        #no { background: #fff; transition: transform 0.18s ease; }
+
+        .toast { font-weight: 700; min-height: 1.5em; color: var(--blue); }
+
+        .sticker {
+            position: absolute;
+            top: -26px;
+            right: -18px;
+            padding: 10px 14px;
+            font-family: "Bowlby One", Impact, sans-serif;
+            font-size: 0.95rem;
+            line-height: 1;
+            text-align: center;
+            background: var(--sun);
+            border: 3px solid var(--ink);
+            border-radius: 50%;
+            box-shadow: 4px 4px 0 var(--ink);
+            transform: rotate(12deg);
+        }
+
+        @keyframes crawl { from { width: 0; } 70% { width: 97%; } to { width: 99%; } }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 44px 12px 32px;
+                background-size: 36px 36px;
+            }
+            .win { box-shadow: 6px 6px 0 var(--ink); transform: rotate(-0.5deg); }
+            .bar { font-size: 1.1rem; padding: 5px 8px; }
+            .body { padding: 16px 12px 20px; }
+            .sub { font-size: 0.95rem; margin-bottom: 14px; }
+            .video { box-shadow: 4px 4px 0 var(--pink); margin-bottom: 20px; }
+            .load { font-size: 1.1rem; }
+            .track { height: 22px; margin-bottom: 18px; }
+            .sticker { top: -30px; right: -4px; padding: 8px 10px; font-size: 0.8rem; }
+            .actions { gap: 12px; }
+            button { flex: 1 1 140px; min-height: 48px; }
+            .toast { flex-basis: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fill { animation: none; }
+            #no { transition: none; }
+        }
+    </style>
+</head>
+<body>
+    <main class="win">
+        <div class="sticker" aria-hidden="true">100%<br>SAFE</div>
+
+        <div class="bar"><span>Totally_Normal_Video.exe</span><span aria-hidden="true">×</span></div>
+
+        <div class="body">
+            <h1>A perfectly normal video</h1>
+            <p class="sub">Trust me. Definitely not a trap. Press play.</p>
+
+            <div class="video">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/QDia3e12czc?si=Qs6t_5J4FxxBfqQw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <p class="load">Preparing surprise… 99% (stuck since forever)</p>
+            <div class="track" role="progressbar" aria-valuenow="99" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div>
+
+            <div class="actions">
+                <button id="yes" type="button">Yes, I'm ready</button>
+                <button id="no" type="button">No thanks</button>
+                <span class="toast" id="toast" aria-live="polite"></span>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const no = document.getElementById('no');
+        const yes = document.getElementById('yes');
+        const toast = document.getElementById('toast');
+        const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const lines = ['Nice try.', 'Too slow.', 'Wrong button.', 'Not today.', 'The button is shy.'];
+        let n = 0;
+
+        function dodge() {
+            toast.textContent = lines[n++ % lines.length];
+            if (calm) return;
+            const narrow = window.innerWidth < 520;
+            const x = Math.round((Math.random() - 0.5) * (narrow ? 70 : 180));
+            const y = Math.round((Math.random() - 0.5) * (narrow ? 40 : 90));
+            no.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + Math.round(x / 8) + 'deg)';
+        }
+
+        no.addEventListener('pointerenter', dodge);
+        no.addEventListener('click', dodge);
+        yes.addEventListener('click', function () {
+            toast.textContent = 'Great. Press play on the video above.';
+        });
+    </script>
+</body>
+</html>
